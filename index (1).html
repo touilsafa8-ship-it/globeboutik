@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GlobeBoutik : démo en 7 étapes</title>
+<meta name="claude:search" content="Page de démonstration d’une application fictive de marketing digital, GlobeBoutik, qui aide les petites boutiques tunisiennes à créer des campagnes multilingues pour vendre à l’étranger. Elle suit sept étapes, de l’idée à l’éthique, avec un schéma d’agents IA, une simulation de campagne par pays et une checklist. Style carnet de route rose et lilas. Données fictives.">
+<style>
+:root{--bg:#fdf0f6;--card:#fff;--ink:#3d1f3f;--muted:#80607c;--line:#f2d6e6;--blue:#c2336f;--mint:#8e52d6;--mintbg:#f3e8fd;--warn:#b3261e;--warnbg:#fdecea;--blue-soft:#fde2ee;--outtxt:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1022;--card:#2d1a31;--ink:#fde9f3;--muted:#d0a9c6;--line:#4b2d50;--blue:#ff7eb6;--mint:#caa2ff;--mintbg:#37213f;--warn:#ff9a9a;--warnbg:#3d1c24;--blue-soft:#4a2442;--outtxt:#2a1236;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1022;--card:#2d1a31;--ink:#fde9f3;--muted:#d0a9c6;--line:#4b2d50;--blue:#ff7eb6;--mint:#caa2ff;--mintbg:#37213f;--warn:#ff9a9a;--warnbg:#3d1c24;--blue-soft:#4a2442;--outtxt:#2a1236;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Trebuchet MS","Segoe UI",Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 24px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px}.hero svg{width:260px;max-width:100%;flex:none}.bag{float:right;width:84px;margin:0 0 8px 12px}
+header h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.5px}
+header p{margin:8px 0 0;color:var(--muted);max-width:60ch}
+.chip{display:inline-block;margin-top:12px;padding:3px 12px;border:1px solid var(--mint);color:var(--mint);border-radius:99px;font-size:.85rem}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:32px;padding-bottom:48px}
+nav ol{list-style:none;margin:0;padding:0 0 0 18px;position:relative}
+nav ol::before{content:"";position:absolute;left:5px;top:12px;bottom:12px;border-left:2px dashed var(--line)}
+nav li{position:relative}
+nav a{display:block;padding:8px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+nav li::before{content:"";position:absolute;left:-18px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+nav a:hover{color:var(--ink)}
+nav li.on::before{background:var(--blue);border-color:var(--blue)}
+nav li.on a{color:var(--ink);font-weight:700;background:var(--blue-soft)}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.panel>h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
+.ask{color:var(--muted);margin:6px 0 22px;font-style:italic}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.lead{background:var(--ink);color:var(--bg);border-radius:14px;padding:22px;margin-bottom:14px;font-family:Georgia,serif;font-size:1.25rem;line-height:1.45}
+dl{margin:0}.row{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}dt{font-weight:700;color:var(--blue)}dd{margin:0}
+.f{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.f:first-child{border-top:0}
+.f b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--card);display:grid;place-items:center}
+.quote{border-left:4px solid var(--mint);background:var(--mintbg);padding:14px 18px;border-radius:0 12px 12px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:700}
+tr.pick td{background:var(--mintbg);font-weight:700}
+.scroll{overflow-x:auto}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{background:var(--blue-soft);color:var(--ink);border-radius:8px;padding:4px 10px;font-size:.9rem}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;max-width:560px;margin:0 auto}
+.node{width:100%;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 16px;text-align:center}
+.node small{display:block;color:var(--muted)}
+.node.in{border-color:var(--blue)}.node.ag{border-color:var(--mint)}.node.hu{border-color:var(--ink)}.node.out{background:var(--mint);border-color:var(--mint);color:var(--outtxt)}
+.node.out small{color:var(--outtxt)}
+.arr{font-size:1.4rem;color:var(--muted);line-height:1.3}
+.loop{width:100%;display:flex;justify-content:flex-end}
+.loop span{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:4px 10px;font-size:.88rem;margin:4px 0}
+.sim{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+label{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+select,button.go{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.go{background:#c2336f;color:#fff;border-color:var(--blue);cursor:pointer;font-weight:700}
+button.go:disabled{opacity:.6;cursor:wait}
+.steps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted)}
+.steps li.done{border-color:var(--mint);color:var(--ink)}
+.steps li.done::before{content:"✓";color:var(--mint);font-weight:700}
+.steps li:not(.done)::before{content:"…"}
+.result{background:var(--mintbg);border:1px solid var(--mint);border-radius:12px;padding:16px;min-height:56px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .box{margin:0}
+.two h3{margin-bottom:8px}
+.bad h3{color:var(--warn)}.good h3{color:var(--mint)}
+.measure{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.check label{display:flex;gap:10px;align-items:flex-start;color:var(--ink);padding:10px 0;border-top:1px solid var(--line);font-size:1rem}
+.check label:first-of-type{border-top:0}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--mint)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .3s}
+.pn{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.pn a{color:var(--blue);font-weight:700;text-decoration:none;padding:8px 4px}
+@media (max-width:760px){
+.layout{grid-template-columns:1fr;gap:16px}
+nav ol{display:flex;overflow-x:auto;padding:0 0 6px;gap:6px}nav ol::before,nav li::before{display:none}
+nav a{white-space:nowrap;border:1px solid var(--line);background:var(--card)}
+.row{grid-template-columns:1fr;gap:2px}.two{grid-template-columns:1fr}.hero svg{width:120px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap hero"><div>
+<h1>GlobeBoutik</h1>
+<p>Une application d’IA qui aide les boutiques tunisiennes à préparer des campagnes fiables pour vendre à l’étranger. Démonstration en sept étapes.</p>
+<span class="chip">Données fictives</span></div>
+<svg viewBox="0 0 260 200" role="img" aria-label="Un globe, une route en pointillés depuis la Tunisie et un sac artisanal"><circle cx="110" cy="100" r="80" fill="var(--blue-soft)" stroke="var(--mint)" stroke-width="3"/><ellipse cx="110" cy="100" rx="40" ry="80" fill="none" stroke="var(--mint)" opacity=".5"/><ellipse cx="110" cy="100" rx="80" ry="28" fill="none" stroke="var(--mint)" opacity=".5"/><line x1="110" y1="20" x2="110" y2="180" stroke="var(--mint)" opacity=".5"/><path d="M118 78 Q170 8 215 45" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray="6 6"/><circle cx="118" cy="78" r="7" fill="var(--blue)"/><circle cx="215" cy="45" r="7" fill="var(--mint)"/><path d="M188 122 Q188 98 205 98 Q222 98 222 122" fill="none" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"/><rect x="170" y="120" width="70" height="58" rx="10" fill="var(--blue)"/><path d="M170 136 Q205 156 240 136" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><circle cx="205" cy="150" r="5" fill="var(--card)"/></svg>
+</div></header>
+<div class="wrap layout">
+<nav aria-label="Étapes"><ol id="nav">
+<li><a href="#etape-1">Idée</a></li>
+<li><a href="#etape-2">Fonctionnalités</a></li>
+<li><a href="#etape-3">Approche IA</a></li>
+<li><a href="#etape-4">Données et outils</a></li>
+<li><a href="#etape-5">Schéma</a></li>
+<li><a href="#etape-6">Scénario</a></li>
+<li><a href="#etape-7">Contraintes</a></li>
+<li><a href="#checklist">Checklist</a></li>
+</ol></nav>
+<main id="main">
+
+<section class="panel" id="p-etape-1"><h2>Du problème à l’idée</h2>
+<p class="ask">Quelle difficulté, pour qui, et comment l’application y répond ?</p>
+<div class="lead">GlobeBoutik prépare, pour chaque pays visé, des brouillons de campagne dans la bonne langue, au bon prix et avec les bonnes conditions de livraison.</div>
+<div class="box"><dl>
+<div class="row"><dt>Problème</dt><dd>Les petites boutiques tunisiennes veulent vendre à l’étranger, mais manquent de temps et de compétences pour créer des campagnes multilingues avec les bons prix en devises et les bonnes conditions de livraison.</dd></div>
+<div class="row"><dt>Cible</dt><dd>Boutiques et artisans tunisiens (maroquinerie, poterie, huile d’olive, vêtements) qui vendent en ligne ou via les réseaux sociaux.</dd></div>
+<div class="row"><dt>Nom</dt><dd>GlobeBoutik : <i>Globe</i> évoque l’international, <i>Boutik</i> la petite boutique.</dd></div>
+<div class="row"><dt>Limite</dt><dd>L’application ne gère aucun paiement : elle aide à communiquer, pas à encaisser.</dd></div>
+</dl></div></section>
+
+<section class="panel" id="p-etape-2"><h2>Fonctionnalités et originalité</h2>
+<p class="ask">Quels services concrets, et quelle valeur ajoutée ?</p>
+<div class="box">
+<div class="f"><b>1</b><div><strong>Stratégie par pays</strong><br>Proposer une stratégie selon le pays cible, la langue et l’objectif commercial.</div></div>
+<div class="f"><b>2</b><div><strong>Contenus multilingues</strong><br>Générer des publications adaptées aux réseaux sociaux (Instagram, Facebook).</div></div>
+<div class="f"><b>3</b><div><strong>Contrôle avant publication</strong><br>Vérifier les prix convertis, la livraison, les retours et la conformité de l’annonce.</div></div>
+</div>
+<div class="quote"><strong>Originalité.</strong> GlobeBoutik n’est pas un simple traducteur. Elle s’appuie sur le catalogue réel, le taux de change actualisé et les conditions de livraison de la boutique, avec un contrôle des affirmations avant publication. Sa valeur ajoutée est la fiabilité, pas seulement l’usage de l’IA.</div></section>
+
+<section class="panel" id="p-etape-3"><h2>Approche IA</h2>
+<p class="ask">Agent, RAG, multi-agents ou combinaison ?</p>
+<div class="box scroll"><table>
+<tr><th>Approche</th><th>Verdict pour GlobeBoutik</th></tr>
+<tr><td>Agent IA seul</td><td>Possible, mais il gérerait marché, langue, prix et contrôle à la fois : plus d’erreurs.</td></tr>
+<tr><td>RAG seul</td><td>Il apporte les règles, mais n’agit pas (pas de conversion ni de contrôle).</td></tr>
+<tr><td>Multi-agents seuls</td><td>Bonne répartition des rôles, mais sans connaissances propres à la boutique.</td></tr>
+<tr class="pick"><td>Multi-agents + RAG</td><td>Choix retenu : connaissances spécifiques et actions coordonnées.</td></tr>
+</table></div>
+<div class="box"><strong>Justification.</strong> Le RAG recherche la charte, les conditions de livraison par pays et la politique de retour, puis les transmet au modèle : moins d’informations inventées. Trois agents se coordonnent : stratège, rédacteur, contrôleur. Séparer la rédaction du contrôle limite les erreurs.<br><br><em>Nuance :</em> un agent unique resterait possible si la coordination n’apportait pas de gain suffisant.</div></section>
+
+<section class="panel" id="p-etape-4"><h2>Données, connaissances et outils</h2>
+<p class="ask">De quoi l’application a-t-elle besoin pour fonctionner ?</p>
+<div class="box scroll"><table>
+<tr><th>Données</th><th>Source</th><th>Utilité</th></tr>
+<tr><td>Produit, pays, langue, réseau, ton</td><td>Formulaire du commerçant</td><td>Personnaliser</td></tr>
+<tr><td>Prix en DT, stock, taux de change, frais de livraison</td><td>Catalogue et taux actualisés</td><td>Vérifier les faits</td></tr>
+<tr><td>Charte, livraison et retours par pays</td><td>Documents de la boutique (RAG)</td><td>Respecter les règles</td></tr>
+</table></div>
+<div class="box"><strong>Outils IA</strong>
+<div class="tags"><span class="tag">Modèle de langage (GPT, Gemini, Claude)</span><span class="tag">Consultation du catalogue</span><span class="tag">Conversion de devises</span><span class="tag">Recherche documentaire (RAG)</span><span class="tag">Visuels (facultatif)</span></div></div></section>
+
+<section class="panel" id="p-etape-5"><h2>Schéma de fonctionnement</h2>
+<p class="ask">Entrées, composants intelligents, interactions, résultats.</p>
+<div class="box"><div class="flow">
+<div class="node in"><strong>Entrées</strong><small>produit • pays cible • langue • réseau social • ton</small></div><div class="arr">↓</div>
+<div class="node ag"><strong>Agent stratège</strong><small>Consulte catalogue, taux de change et RAG (charte, livraison, retours), puis définit la campagne</small></div><div class="arr">↓</div>
+<div class="node ag"><strong>Agent rédacteur</strong><small>Écrit les publications dans la langue cible</small></div><div class="arr">↓</div>
+<div class="node ag"><strong>Agent contrôleur</strong><small>Compare prix converti, livraison et affirmations aux sources</small></div>
+<div class="loop"><span>↑ erreur détectée : renvoi au rédacteur</span></div>
+<div class="arr">↓ conforme</div>
+<div class="node hu"><strong>Validation humaine</strong><small>Le commerçant relit et approuve</small></div><div class="arr">↓</div>
+<div class="node out"><strong>Résultat</strong><small>Campagne internationale prête à publier</small></div>
+</div></div></section>
+
+<section class="panel" id="p-etape-6"><h2>Scénario d’utilisation</h2>
+<svg class="bag" viewBox="0 0 80 80" aria-hidden="true"><path d="M26 30 Q26 10 40 10 Q54 10 54 30" fill="none" stroke="var(--mint)" stroke-width="5" stroke-linecap="round"/><rect x="10" y="28" width="60" height="46" rx="9" fill="var(--blue)"/><path d="M10 42 Q40 60 70 42" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><circle cx="40" cy="54" r="4" fill="var(--card)"/></svg>
+<p class="ask">Un sac artisanal en cuir à 80 DT, promu sur Instagram. Choisissez un pays.</p>
+<div class="sim">
+<label>Pays cible<select id="pays"><option value="fr">France</option><option value="de">Allemagne</option><option value="ca">Canada</option></select></label>
+<button class="go" id="run" type="button">Générer la campagne</button></div>
+<ul class="steps" id="steps"><li>Stratège : catalogue et conditions de livraison consultés</li><li>Rédacteur : texte écrit dans la langue cible</li><li>Contrôleur : prix, livraison et stock vérifiés</li><li>Validation humaine : brouillon approuvé par le responsable</li></ul>
+<div class="result" id="res" aria-live="polite">Le résultat apparaîtra ici.</div>
+<p id="note" style="color:var(--muted);font-size:.9rem"></p></section>
+
+<section class="panel" id="p-etape-7"><h2>Contraintes et responsabilité</h2>
+<p class="ask">Un risque technique ou économique, un enjeu éthique, et des mesures.</p>
+<div class="two">
+<div class="box bad"><h3>Contrainte économique</h3>Chaque pays et chaque langue ajoutés multiplient les appels au modèle d’IA, donc les coûts.<div class="measure"><strong>Mesure :</strong> rédiger une version de base, n’adapter que ce qui change (langue, prix, livraison) et ne régénérer que le nécessaire.</div></div>
+<div class="box good"><h3>Enjeu éthique</h3>Un prix converti périmé, une livraison promise à tort ou une mauvaise traduction trompent le client étranger et nuisent à la confiance.<div class="measure"><strong>Mesure :</strong> taux de change actualisé, vérification auprès du catalogue et des conditions, informations manquantes signalées, validation humaine obligatoire.</div></div>
+</div></section>
+
+<section class="panel check" id="p-checklist"><h2>Checklist finale</h2>
+<p class="ask">Cochez ce qui est couvert.</p>
+<div class="box">
+<label><input type="checkbox"> Un problème, une cible et une solution nommée</label>
+<label><input type="checkbox"> Trois fonctionnalités et une valeur ajoutée</label>
+<label><input type="checkbox"> Une approche IA adaptée et justifiée</label>
+<label><input type="checkbox"> Des données, sources et outils identifiés</label>
+<label><input type="checkbox"> Un schéma avec entrées, rôles, interactions et résultat</label>
+<label><input type="checkbox"> Un scénario concret</label>
+<label><input type="checkbox"> Des mesures face à une contrainte et à un enjeu éthique</label>
+<div class="bar"><i id="bar"></i></div><span id="cnt" style="color:var(--muted)">0 sur 7</span></div></section>
+
+<div class="pn"><a href="#" id="prev"></a><a href="#" id="next"></a></div>
+</main></div>
+<script>
+var ids=["etape-1","etape-2","etape-3","etape-4","etape-5","etape-6","etape-7","checklist"];
+var names=["Idée","Fonctionnalités","Approche IA","Données et outils","Schéma","Scénario","Contraintes","Checklist"];
+function show(){
+var h=(location.hash||"").slice(1);var i=ids.indexOf(h);if(i<0)i=0;
+ids.forEach(function(id,k){document.getElementById("p-"+id).classList.toggle("on",k===i);document.querySelectorAll("#nav li")[k].classList.toggle("on",k===i)});
+var p=document.getElementById("prev"),n=document.getElementById("next");
+p.textContent=i>0?"‹ "+names[i-1]:"";p.href=i>0?"#"+ids[i-1]:"#"+ids[0];p.style.visibility=i>0?"visible":"hidden";
+n.textContent=i<ids.length-1?names[i+1]+" ›":"";n.href=i<ids.length-1?"#"+ids[i+1]:"#"+ids[i];n.style.visibility=i<ids.length-1?"visible":"hidden";
+window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);show();
+var D={fr:{lang:"français",rate:"1 € = 3,2 DT",txt:"« Sac en cuir fait main en Tunisie : 25 €, livraison en France sous 7 à 10 jours (frais : 10 €). »",info:"80 DT ÷ 3,2 = 25 €. Livraison 10 €, 7 à 10 jours."},
+de:{lang:"allemand",rate:"1 € = 3,2 DT",txt:"« Handgefertigte Ledertasche aus Tunesien: 25 €, Lieferung nach Deutschland in 8 bis 12 Tagen (Versand: 12 €). »",info:"80 DT ÷ 3,2 = 25 €. Livraison 12 €, 8 à 12 jours."},
+ca:{lang:"anglais",rate:"1 CA$ = 2,3 DT",txt:"« Handmade leather bag from Tunisia: CA$35, delivered to Canada in 10 to 15 days (shipping: CA$18). »",info:"80 DT ÷ 2,3 ≈ 35 CA$. Livraison 18 CA$, 10 à 15 jours."}};
+var busy=false;
+document.getElementById("run").addEventListener("click",function(){
+if(busy)return;busy=true;var btn=this;btn.disabled=true;
+var d=D[document.getElementById("pays").value];
+var li=document.querySelectorAll("#steps li");li.forEach(function(x){x.classList.remove("done")});
+var res=document.getElementById("res");res.textContent="Génération en cours…";
+document.getElementById("note").textContent="";
+li.forEach(function(x,k){setTimeout(function(){x.classList.add("done");
+if(k===li.length-1){res.textContent=d.txt;document.getElementById("note").textContent="Langue : "+d.lang+". Taux fictif : "+d.rate+". "+d.info+" Données fictives.";busy=false;btn.disabled=false}},(k+1)*600)});
+});
+var cbs=document.querySelectorAll(".check input");
+cbs.forEach(function(c){c.addEventListener("change",function(){
+var n=0;cbs.forEach(function(x){if(x.checked)n++});
+document.getElementById("bar").style.width=(n/7*100)+"%";document.getElementById("cnt").textContent=n+" sur 7";});});
+</script>
+</body>
+</html>
